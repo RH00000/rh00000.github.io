@@ -92,7 +92,7 @@ function rest(){strs.forEach((e,i)=>e.setAttribute('d',`M0 ${sy(i)}H1280`));dots
 function sound(i,len=piece.notes[i].d*.26+.35){ac??=new AudioContext();out??=chain(ac);ac.resume();live.push(pluck(ac,out,piece.notes[i],ac.currentTime+.01,len));wobble(i,len)}
 function stop(){timers.forEach(clearTimeout);timers=[];live.forEach(q=>{try{q.stop()}catch{}});live=[];cancelAnimationFrame(frame);rest();$('#play').textContent='Play';paint();if(path.length)ghosts()}
 $('#play').onclick=()=>{if(timers.length)return stop();stop();$('#play').textContent='Stop';let t=0;
-piece.notes.forEach((n,i)=>{const len=n.d*.26;timers.push(setTimeout(()=>{pick(i);sound(i,len)},t*1000));t+=len});timers.push(setTimeout(stop,t*1000+150))};
+piece.notes.forEach((n,i)=>{const len=n.d*.26;timers.push(setTimeout(()=>{pick(i);sound(i,len)},t*1000));t+=len});timers.push(setTimeout(()=>{stop();pick(0)},t*1000+150))};
 cells.forEach((b,i)=>b.onclick=()=>{pick(i);$('#story').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})});dots.forEach((g,i)=>g.onclick=()=>{stop();pick(i);sound(i)});
 $$('#pieces button').forEach(b=>b.onclick=()=>load(b.dataset.p));$$('#routes button').forEach(b=>b.onclick=()=>{sign=+b.dataset.s;pins={};draw()});
 // Opens on the hard route, then settles into the easy one once.
