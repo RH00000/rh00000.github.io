@@ -1,13 +1,99 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>rh00000-github-io</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruiyang (Richard) Huang</title>
+<meta name="description" content="I study CS and math at UT Austin and play electric guitar. Every note on this page is something I worked on.">
+<link rel="icon" href="favicon.svg"><link rel="canonical" href="https://rh00000.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rh00000.github.io/">
+<meta property="og:title" content="Ruiyang (Richard) Huang"><meta property="og:description" content="I study CS and math at UT Austin and play electric guitar. Every note on this page is something I worked on.">
+<meta property="og:image" content="https://rh00000.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* ink/on-ink: text and pressed buttons. mark: selected tab. hot: selected note. w1-3: neck wood. */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--dot:#f3f1e6;--dot-ink:#2b1613;
+--display:"Young Serif",serif;--text:"Instrument Sans",sans-serif;--body:#afbd8c;--ink:#1f1a12;--on-ink:#f4f3e6;--mark:#1d4a2e;--play:#1d4a2e;--on-play:#f4f3e6;
+--hot:#ffc145;--route:#c3d19f;--w1:#5b3022;--w2:#472419;--w3:#2c1510;--g1:#6b3a2a;--g2:#150a08;--in1:#fffdf2;--in2:#d9e4dc;--in3:#c9b9c8;--plain:#e6e6e0;--wound:#c9b68a}
+*{box-sizing:border-box}body{margin:0;background:var(--body);color:var(--ink);font:400 1.0625rem/1.5 var(--text)}
+a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+header{display:grid;grid-template-columns:1fr auto;gap:10px 48px;align-items:end;padding-block:30px 24px}
+h1{font:400 clamp(2.3rem,4.6vw,3.75rem)/1.05 var(--display);margin:0;letter-spacing:-.015em}
+header p{margin:0;max-width:62ch;grid-column:1}nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:500}
+.neck{overflow-x:auto;scrollbar-width:none;background:#1d0e0c;box-shadow:0 14px 22px -10px #2b161388}.neck svg{display:block;width:100%;min-width:900px;user-select:none}
+.dot,.ghost{cursor:pointer}.dot circle{stroke:var(--dot-ink)}.dot text{fill:var(--dot-ink);font-family:var(--text)}.ghost circle{fill:var(--hot);stroke:var(--hot)}.dot{transition:transform .55s var(--ease)}.ghost circle{transition:fill-opacity .15s}.ghost:hover circle{fill-opacity:.75}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:18px 14px}
+.set{display:flex}.set button,#play{border:2px solid var(--ink);background:none;padding:7px 16px;font-weight:600}
+.set button:first-child{border-radius:99px 0 0 99px}.set button:last-child{border-radius:0 99px 99px 0;border-left:0}.set [aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+#play{background:var(--play);border-color:var(--play);color:var(--on-play);border-radius:99px;min-width:92px}#hint{margin:0}
+.tab{display:grid;grid-template-columns:repeat(8,1fr);margin:0;padding:0;list-style:none}
+.tab button{display:flex;flex-direction:column;width:100%;height:100%;border:0;background:none;padding:0 14px 10px 0;text-align:left;font-size:.95rem;line-height:1.35}
+.tab b{font-weight:600;font-size:1.0625rem;line-height:1.2;margin-bottom:5px}
+.staff{display:block;flex:none;width:calc(100% + 14px);height:102px;position:relative;margin-bottom:8px;background:repeating-linear-gradient(color-mix(in srgb,var(--ink) 60%,#0000) 0 1px,#0000 1px 17px) 0 8px/100% 87px no-repeat}
+.staff i{position:absolute;left:0;font:600 1rem/18px var(--text);background:var(--body);padding-right:5px;transition:top .55s var(--ease)}
+.tab [aria-current=true] b{text-decoration:underline 3px var(--mark);text-underline-offset:.25em}.tab [aria-current=true] i{color:var(--mark)}
+#story{display:grid;grid-template-columns:1fr 1.7fr;gap:12px 64px;padding-block:36px 72px;min-height:270px}#story h2{font:400 2rem/1.1 var(--display);margin:0 0 8px}#story p{margin:0 0 14px;max-width:64ch}#story div+div p:first-child{font-size:1.15rem}
+@media(max-width:1000px){.wrap{padding-inline:20px}header,#story{grid-template-columns:1fr}.tab{grid-template-columns:1fr}.tab button{display:grid;grid-template-columns:58px 1fr;padding:9px 0}.tab b{margin:0}.staff{height:auto;width:auto;background:none;margin:0}.staff i{position:static;background:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap"><header><h1>Ruiyang (Richard) Huang</h1><nav><a href="https://github.com/RH00000">GitHub</a><a href="https://www.linkedin.com/in/ruiyang-huang-b37a8b31b/">LinkedIn</a><a href="mailto:richardhuangxm@gmail.com">Email</a></nav>
+<p>I study CS and math at UT Austin and play electric guitar. Every note down here is something I worked on.</p></header></div>
+<div class="neck" tabindex="0" role="region" aria-label="Guitar neck. The same projects are listed below it."><svg id="svg" viewBox="0 0 1280 250"></svg></div>
+<div class="wrap"><div class="bar"><button id="play">Play</button>
+<div class="set" id="pieces" role="group" aria-label="Order"><button data-p="swe">Software</button><button data-p="ml">Machine learning</button></div>
+<div class="set" id="routes" role="group" aria-label="Route"><button data-s="-1"></button><button data-s="1"></button></div><p id="hint" aria-live="polite"></p></div>
+<ol class="tab" id="tab"></ol><section id="story" aria-live="polite"></section></div>
+<script src="projects.js"></script><script src="route.js"></script><script>
+const $=(q)=>document.querySelector(q),$$=(q)=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fx=(f)=>30+1220*(1-2**(-f/12))/(1-2**(-15/12)),sy=(s)=>28+s*38.8,px=(p)=>(fx(p.f-1)+fx(p.f))/2;
+let grain='';for(let i=0;i<70;i++)grain+=`<path d="M0 ${i*3.7}Q320 ${i*3.7+(i*37%11)-5} 640 ${i*3.7}T1280 ${i*3.7+(i*53%9)-4}" style="stroke:var(--g${i%3?1:2})" stroke-width="${.5+i%4*.35}" opacity=".45" fill="none"/>`;
+let s=`<defs><linearGradient id="n" x2="1"><stop stop-color="#8f8f88"/><stop offset=".4" stop-color="#fbfaf2"/><stop offset="1" stop-color="#77766e"/></linearGradient><linearGradient id="w" y2="1" x2="0"><stop style="stop-color:var(--w1)"/><stop offset=".5" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w3)"/></linearGradient><radialGradient id="p"><stop style="stop-color:var(--in1)"/><stop offset=".6" style="stop-color:var(--in2)"/><stop offset="1" style="stop-color:var(--in3)"/></radialGradient></defs><rect width="1280" height="250" fill="url(#w)"/>${grain}`;
+for(const f of [3,5,7,9,15])s+=`<circle cx="${px({f})}" cy="125" r="11" fill="url(#p)"/>`;for(const y of [86,164])s+=`<circle cx="${px({f:12})}" cy="${y}" r="11" fill="url(#p)"/>`;
+s+=`<rect x="18" width="12" height="250" fill="#efe8d2"/>`;for(let f=1;f<=15;f++)s+=`<rect x="${fx(f)-3}" width="6" height="250" fill="url(#n)"/>`;
+for(let i=0;i<6;i++)s+=`<path d="M0 ${sy(i)+4}H1280" stroke="#0008" stroke-width="${1.5+i*.7}"/><path class="str" d="M0 ${sy(i)}H1280" fill="none" style="stroke:var(--${i>2?'wound':'plain'})" stroke-width="${1.2+i*.7}"/>`;
+$('#svg').innerHTML=s+`<path id="line" fill="none" style="stroke:var(--route)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g id="ghosts"></g><g id="dots">${PIECES.swe.order.map((_,i)=>`<g class="dot"><g><circle r="17" stroke-width="2"/><text text-anchor="middle" y="6" font-size="17" font-weight="600">${i+1}</text></g></g>`).join('')}</g>`;
+const dots=$$('.dot'),strs=$$('.str');
+$('#tab').innerHTML=PIECES.swe.order.map(()=>'<li><button><span class="staff"><i></i></span><b></b></button></li>').join('');
+const cells=$$('.tab button');
+let piece,cur=0,path=[],pins={},sign=1;
+function pick(i){cur=i;const w=PROJECTS[piece.order[i]];paint();cells.forEach((b,j)=>b.setAttribute('aria-current',j==i));ghosts();
+$('#story').innerHTML=`<div><h2>${w.name}</h2><p>${w.where}<br>${w.when}</p></div><div><p>${w.story}</p>${w.link?`<p><a href="${w.link}">Open ${w.name}</a></p>`:''}</div>`}
+const paint=()=>dots.forEach((g,j)=>g.querySelector('circle').style.setProperty('fill',`var(--${j==cur?'hot':'dot'})`));
+// Faint dots: other places on the neck with the same pitch. Clicking one pins the note there and re-solves the rest.
+function ghosts(){const now=path[cur],alt=timers.length?[]:spots(piece.notes[cur]).filter(p=>p.s!=now.s&&!path.some(q=>q.s==p.s&&q.f==p.f));
+$('#ghosts').innerHTML=alt.map(p=>`<g class="ghost"><circle cx="${px(p)}" cy="${sy(p.s)}" r="15" fill-opacity=".3" stroke-width="2" stroke-dasharray="4 4"/></g>`).join('');
+$$('.ghost').forEach((g,i)=>g.onclick=()=>{pins[cur]=alt[i];draw();sound(cur)})}
+function draw(){stop();path=route(piece.notes,sign,pins);const mine=Object.keys(pins).length;
+$$('#routes button').forEach(b=>b.setAttribute('aria-pressed',!mine&&b.dataset.s==sign));
+$('#hint').textContent=mine?`Your version: ${travel(path)} frets`:'Click a dashed circle to move that note.';
+$('#line').setAttribute('d','M'+path.map(p=>px(p)+' '+sy(p.s)).join('L'));
+path.forEach((p,i)=>{const n=piece.notes[i],t=cells[i].querySelector('i');dots[i].style.transform=`translate(${px(p)}px,${sy(p.s)}px)`;
+t.textContent=p.f+(n.bend?'b'+(p.f+n.bend):n.vib?'~':'');t.style.top=p.s*17+'px'});
+const k=$('.neck'),xs=path.map(px);k.scrollLeft=(Math.min(...xs)+Math.max(...xs))/2/1280*k.scrollWidth-k.clientWidth/2;ghosts()}
+function load(p){piece=PIECES[p];pins={};cur=0;$$('#pieces button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p));
+$$('#routes button').forEach(b=>b.textContent=`${b.dataset.s>0?'Easiest':'Hardest'}, ${travel(route(piece.notes,+b.dataset.s))} frets`);
+cells.forEach((c,i)=>{const w=PROJECTS[piece.order[i]];c.querySelector('b').textContent=w.name});draw();pick(0)}
+
+// Sound: Karplus-Strong string, then a little overdrive. Bends and vibrato move the real pitch.
+let ac,out,live=[],timers=[],frame;
+function chain(c){const d=c.createWaveShaper(),lp=c.createBiquadFilter(),g=c.createGain();d.curve=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*3));lp.frequency.value=3200;g.gain.value=.22;d.connect(lp).connect(g).connect(c.destination);return d}
+function pluck(c,to,n,at,len){const r=c.sampleRate,f=440*2**((n.m-69)/12),N=Math.round(r/f-.5),b=c.createBuffer(1,r*(len+.3),r),d=b.getChannelData(0);
+for(let i=0;i<N;i++)d[i]=Math.random()*2-1;for(let i=N;i<d.length;i++)d[i]=.4985*(d[i-N]+(d[i-N-1]||0));
+const q=c.createBufferSource(),g=c.createGain();q.buffer=b;q.playbackRate.value=f*(N+.5)/r;g.gain.setValueAtTime(.8,at);g.gain.setValueAtTime(.8,at+len);g.gain.linearRampToValueAtTime(0,at+len+.05);
+if(n.bend){q.detune.setValueAtTime(0,at+.1);q.detune.linearRampToValueAtTime(n.bend*100,at+.32)}
+if(n.vib){const o=c.createOscillator(),a=c.createGain();o.frequency.value=5.5;a.gain.setValueAtTime(0,at+.2);a.gain.linearRampToValueAtTime(35,at+.5);o.connect(a).connect(q.detune);o.start(at);o.stop(at+len+.1)}
+q.connect(g).connect(to);q.start(at);q.stop(at+len+.1);return q}
+// Moves the string and its marker the way the technique does.
+function wobble(i,len){cancelAnimationFrame(frame);rest();if(calm)return;dots[i].parentNode.append(dots[i]);const p=path[i],n=piece.notes[i],t0=performance.now();
+(function go(){const t=(performance.now()-t0)/1000;if(t>len)return rest();const push=n.bend?24*Math.min(1,Math.max(0,(t-.1)/.22)):n.vib&&t>.2?5*Math.sin(t*34.5):0,y=sy(p.s)+push+3*Math.sin(t*90)*Math.exp(-t*5);
+strs[p.s].setAttribute('d',`M0 ${sy(p.s)}L${px(p)} ${y}L1280 ${sy(p.s)}`);dots[i].firstChild.setAttribute('transform',`translate(0 ${push})`);frame=requestAnimationFrame(go)})()}
+function rest(){strs.forEach((e,i)=>e.setAttribute('d',`M0 ${sy(i)}H1280`));dots.forEach(g=>g.firstChild.removeAttribute('transform'))}
+function sound(i,len=piece.notes[i].d*.26+.35){ac??=new AudioContext();out??=chain(ac);ac.resume();live.push(pluck(ac,out,piece.notes[i],ac.currentTime+.01,len));wobble(i,len)}
+function stop(){timers.forEach(clearTimeout);timers=[];live.forEach(q=>{try{q.stop()}catch{}});live=[];cancelAnimationFrame(frame);rest();$('#play').textContent='Play';paint();if(path.length)ghosts()}
+$('#play').onclick=()=>{if(timers.length)return stop();stop();$('#play').textContent='Stop';let t=0;
+piece.notes.forEach((n,i)=>{const len=n.d*.26;timers.push(setTimeout(()=>{pick(i);sound(i,len)},t*1000));t+=len});timers.push(setTimeout(stop,t*1000+150))};
+cells.forEach((b,i)=>b.onclick=()=>{pick(i);$('#story').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})});dots.forEach((g,i)=>g.onclick=()=>{stop();pick(i);sound(i)});
+$$('#pieces button').forEach(b=>b.onclick=()=>load(b.dataset.p));$$('#routes button').forEach(b=>b.onclick=()=>{sign=+b.dataset.s;pins={};draw()});
+// Opens on the hard route, then settles into the easy one once.
+if(calm)load('swe');else{sign=-1;load('swe');setTimeout(()=>{if(sign<0&&!timers.length&&!Object.keys(pins).length&&!touched){sign=1;draw()}},1100)}
+let touched=false;addEventListener('pointerdown',()=>touched=true,{once:true});
+</script></html>
